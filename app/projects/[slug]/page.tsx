@@ -99,6 +99,21 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
                   <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent">
                     {project.category} — {project.year}
                   </p>
+                  {project.status && (
+                    <span
+                      className={`mt-3 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-widest ${
+                        project.status === "live"
+                          ? "border-accent/40 bg-accent-soft text-accent"
+                          : "border-line text-muted"
+                      }`}
+                    >
+                      <span
+                        className={`h-1.5 w-1.5 rounded-full ${project.status === "live" ? "bg-accent" : "bg-muted"}`}
+                        aria-hidden
+                      />
+                      {project.status === "live" ? "Live project" : "In progress"}
+                    </span>
+                  )}
                 </Reveal>
                 <Reveal delay={0.18}>
                   <h1 className="font-serif-display mt-4 text-5xl font-medium leading-[1.02] tracking-tight text-balance sm:text-6xl lg:text-7xl">

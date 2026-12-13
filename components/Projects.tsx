@@ -6,6 +6,23 @@ import { Reveal } from "./ui/Reveal";
 import { SectionHeading } from "./ui/SectionHeading";
 import { ProjectVisual } from "./ProjectVisual";
 
+function StatusBadge({ status }: { status?: Project["status"] }) {
+  if (!status) return null;
+  const live = status === "live";
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-widest ${
+        live
+          ? "border-accent/40 bg-accent-soft text-accent"
+          : "border-line text-muted"
+      }`}
+    >
+      <span className={`h-1 w-1 rounded-full ${live ? "bg-accent" : "bg-muted"}`} aria-hidden />
+      {live ? "Live" : "In progress"}
+    </span>
+  );
+}
+
 function ProjectLinks({ project, light = false }: { project: Project; light?: boolean }) {
   const base = light ? "text-white/80 hover:text-white" : "text-muted hover:text-fg";
   return (
@@ -66,6 +83,7 @@ function FeaturedCard({ project, index }: { project: Project; index: number }) {
               <span className="font-mono text-xs uppercase tracking-[0.2em] text-accent">
                 {project.category}
               </span>
+              <StatusBadge status={project.status} />
             </div>
             <h3 className="font-serif-display mt-4 text-3xl font-medium tracking-tight sm:text-4xl">
               <Link href={`/projects/${project.slug}`} className="transition-colors hover:text-accent">
@@ -110,8 +128,11 @@ function GridCard({ project, index }: { project: Project; index: number }) {
         </Link>
         <div className="flex flex-1 flex-col gap-4 p-6">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
-              {project.category}
+            <span className="flex items-center gap-2">
+              <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-accent">
+                {project.category}
+              </span>
+              <StatusBadge status={project.status} />
             </span>
             <span className="font-mono text-[11px] text-faint">{project.year}</span>
           </div>

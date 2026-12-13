@@ -12,6 +12,7 @@ export interface Project {
   slug: string;
   name: string;
   category: string;
+  status?: "live" | "in-progress";
   tagline: string;
   description: string;
   stack: string[];
@@ -32,9 +33,257 @@ export interface Project {
   };
 }
 
-// TODO: replace null links with real URLs. Case study copy is qualitative —
-// add verified metrics before publishing numbers.
+// TODO: replace null links with real URLs once available.
+// Case study copy is qualitative — add verified metrics before publishing numbers.
 export const projects: Project[] = [
+  {
+    slug: "code-to-content",
+    name: "Code to Content",
+    category: "AI Tool",
+    status: "live",
+    tagline: "AI tool that turns GitHub activity into X content.",
+    description:
+      "Reads a developer's GitHub activity and converts it into X posts that sound like the developer wrote them, not a generic AI model.",
+    stack: ["Node.js", "TypeScript", "MongoDB", "Gemini API"],
+    year: "2025",
+    featured: true,
+    links: { live: null, github: null }, // TODO: add live URL and repo
+    accent: { from: "#c8f04b", to: "#8f83ff", glow: "rgba(200,240,75,0.22)" },
+    caseStudy: {
+      overview:
+        "Code to Content connects to a developer's GitHub account, reads their activity, and drafts X posts written in their voice — so sharing work doesn't mean writing from scratch.",
+      problem: {
+        heading: "The problem",
+        body: [
+          "Developers ship meaningful work constantly but rarely document it publicly. Writing about it builds visibility and reputation, but it feels like a second job most people don't have time for.",
+          "Generic AI writing tools make it worse — the output sounds like every other AI post, which defeats the purpose of personal branding.",
+        ],
+      },
+      why: {
+        heading: "Why I built it",
+        body: [
+          "It sits at the intersection of my interests: developer tooling, content creation, and practical AI applications.",
+          "I also wanted to solve a real annoyance I had myself — my GitHub history was full of interesting work that never became content.",
+        ],
+      },
+      solution: {
+        heading: "The solution",
+        body: [
+          "The tool pulls activity via the GitHub API, distills it into meaningful milestones, and uses the Gemini API to draft platform-appropriate posts.",
+          "The key design decision is voice: the pipeline is tuned so output sounds like the developer wrote it — specific, understated, technically literate — not like a generic AI model.",
+          "Every output is a draft the user edits before posting. The AI amplifies the developer's voice rather than replacing it.",
+        ],
+      },
+      architecture: {
+        heading: "Architecture",
+        body: [
+          "A Node.js + TypeScript backend handles GitHub OAuth, activity ingestion, and content generation. MongoDB stores connected accounts, activity snapshots, and generated drafts so users can iterate without regenerating.",
+          "The Gemini API is called with structured prompts per post format, and generated drafts are persisted for editing and reuse.",
+        ],
+      },
+      decisions: [
+        {
+          title: "Voice over volume",
+          detail:
+            "The pipeline optimizes for sounding like the developer, not for sounding impressive. Specificity and restraint beat hype.",
+        },
+        {
+          title: "Milestones over noise",
+          detail:
+            "Raw commit streams are noise. Activity is grouped into meaningful events — features, fixes, releases — before anything is drafted.",
+        },
+        {
+          title: "Draft, don't publish",
+          detail:
+            "Auto-posting would be tone-deaf. Every output is a draft the user edits — authenticity stays with the human.",
+        },
+      ],
+      challenges: {
+        heading: "Challenges",
+        body: [
+          "GitHub activity is noisy — most commits are trivial. Deciding what counts as 'shareable' required heuristics plus editorial judgment in prompts.",
+          "Keeping generated copy from sounding generic took several iterations on tone, structure, and few-shot examples.",
+        ],
+      },
+      results: {
+        heading: "Results & lessons",
+        body: [
+          "The project is a practical study in AI-assisted writing workflows where the model amplifies rather than replaces the author.",
+          "Lesson: the best AI writing tools optimize for editability and voice fidelity, not one-shot perfection.",
+        ],
+      },
+      lessons: {
+        heading: "What I learned",
+        body: [
+          "Prompt design for tone is as important as prompt design for facts.",
+          "OAuth + third-party APIs + AI pipelines is a pattern I now reach for often.",
+        ],
+      },
+    },
+  },
+  {
+    slug: "glucose-care",
+    name: "Glucose Care",
+    category: "Healthcare",
+    status: "in-progress",
+    tagline: "Multi-app healthcare platform for diabetic patient care.",
+    description:
+      "A modular backend ecosystem connecting patients, hospitals, pharmacies, labs, and insurance for diabetic patient care.",
+    stack: ["Node.js", "TypeScript", "MongoDB", "OpenAI", "Zoom API", "Google Auth", "iOS Auth", "Firebase"],
+    year: "2026",
+    links: { live: null, github: null },
+    accent: { from: "#6aa8ff", to: "#c8f04b", glow: "rgba(106,168,255,0.25)" },
+    caseStudy: {
+      overview:
+        "Glucose Care is a modular healthcare platform for diabetic patient care — a backend ecosystem that connects patients, hospitals, pharmacies, labs, and insurance providers in one coordinated system.",
+      problem: {
+        heading: "The problem",
+        body: [
+          "Diabetic care is fragmented: patients juggle hospitals, pharmacies, labs, and insurers, each with its own records and communication channels.",
+          "Caregivers and clinicians lack a single view of a patient's glucose data, medications, appointments, and coverage.",
+        ],
+      },
+      why: {
+        heading: "Why I built it",
+        body: [
+          "Healthcare is one of the highest-impact domains for software that actually helps people. I wanted to explore how a modular, multi-actor system could coordinate care across organizations.",
+        ],
+      },
+      solution: {
+        heading: "The solution",
+        body: [
+          "Glucose Care is designed as a modular backend ecosystem: separate services for patients, hospitals, pharmacies, labs, and insurance, coordinated through shared APIs and events.",
+          "The platform integrates telehealth (Zoom API), AI-assisted insights (OpenAI), and multiple auth providers (Google, iOS, Firebase) so each actor can onboard through the channel they already use.",
+        ],
+      },
+      architecture: {
+        heading: "Architecture",
+        body: [
+          "A Node.js + TypeScript backend with MongoDB as the primary data store. Services are modular by domain — patient records, appointments, pharmacy fulfillment, lab results, and insurance coordination — communicating through well-defined API contracts.",
+          "Firebase and platform auth providers handle identity; Zoom API powers remote consultations; OpenAI assists with care summaries and patient-facing explanations.",
+        ],
+      },
+      decisions: [
+        {
+          title: "Modular by actor, unified by data",
+          detail:
+            "Each stakeholder gets a focused service, but patient data flows through shared contracts so no one works from stale records.",
+        },
+        {
+          title: "Meet users on their platform",
+          detail:
+            "Google, iOS, and Firebase auth mean patients and staff onboard with credentials they already have — no new passwords to forget.",
+        },
+        {
+          title: "AI as an assistant, not a decision-maker",
+          detail:
+            "OpenAI generates summaries and explanations for humans to review. Clinical decisions stay with clinicians.",
+        },
+      ],
+      challenges: {
+        heading: "Challenges",
+        body: [
+          "Healthcare data has strict integrity and privacy expectations — every module boundary had to be designed with consent and access control in mind.",
+          "Coordinating five actor types with different workflows in one ecosystem is a genuinely hard systems-design problem.",
+        ],
+      },
+      results: {
+        heading: "Results & lessons",
+        body: [
+          "The project is teaching me how to design systems where correctness, privacy, and human workflows matter as much as features.",
+          "Lesson: in healthcare software, the architecture is the product — trust is earned through boring, enforced guarantees.",
+        ],
+      },
+      lessons: {
+        heading: "What I'm learning",
+        body: [
+          "Modular ecosystems need strong contracts early — retrofitting boundaries into a monolith is painful.",
+          "Multi-provider auth and third-party integrations (Zoom, Firebase) reward abstraction layers.",
+        ],
+      },
+    },
+  },
+  {
+    slug: "curtain-crafts",
+    name: "Curtain Crafts",
+    category: "Business System",
+    status: "live",
+    tagline: "Inventory and sales system for a multi-branch retail business.",
+    description:
+      "A database-backed inventory and sales system that replaced Excel for a multi-branch retail business, with role-based access and per-sale accountability.",
+    stack: ["Node.js", "MongoDB"],
+    year: "2025",
+    links: { live: null, github: null }, // TODO: add live URL and repo
+    accent: { from: "#8f83ff", to: "#4a90d9", glow: "rgba(143,131,255,0.22)" },
+    caseStudy: {
+      overview:
+        "Curtain Crafts is a database-backed inventory and sales system built for a multi-branch retail business — replacing spreadsheets with real accountability.",
+      problem: {
+        heading: "The problem",
+        body: [
+          "The business ran on Excel across multiple branches. Stock levels drifted between sheets, sales weren't attributable to specific staff, and reconciling a day's takings meant manual cross-checking.",
+          "For a retail business, inventory accuracy and per-sale accountability are the difference between profit and loss.",
+        ],
+      },
+      why: {
+        heading: "Why I built it",
+        body: [
+          "A real business had a real problem, and spreadsheets had hit their limit. This was a chance to deliver software that directly affects someone's livelihood.",
+        ],
+      },
+      solution: {
+        heading: "The solution",
+        body: [
+          "A Node.js + MongoDB system tracks inventory per branch, records every sale with the staff member responsible, and gives owners a consolidated view across locations.",
+          "Role-based access ensures staff see only what they need — cashiers process sales, managers adjust stock, owners see everything.",
+        ],
+      },
+      architecture: {
+        heading: "Architecture",
+        body: [
+          "A REST API on Node.js serves a web frontend. MongoDB stores products, branch stock levels, sales records, and user roles. Every sale is a transaction that decrements stock and attributes the sale to a staff member atomically.",
+        ],
+      },
+      decisions: [
+        {
+          title: "Per-sale accountability",
+          detail:
+            "Every sale records who made it. Shrinkage and disputes become traceable instead of anonymous.",
+        },
+        {
+          title: "Role-based access",
+          detail:
+            "Cashiers, managers, and owners get different permissions — enforced server-side, not just hidden in the UI.",
+        },
+        {
+          title: "Simplicity as a feature",
+          detail:
+            "The users aren't developers. The UI had to be fast and obvious — complexity was a bug, not a feature.",
+        },
+      ],
+      challenges: {
+        heading: "Challenges",
+        body: [
+          "Migrating live business data off Excel without disrupting daily operations required careful import validation.",
+          "Designing for non-technical users meant every workflow had to be tested against real retail scenarios, not assumptions.",
+        ],
+      },
+      results: {
+        heading: "Results & lessons",
+        body: [
+          "The system replaced manual spreadsheet reconciliation with a single source of truth across branches.",
+          "Lesson: business software succeeds on reliability and simplicity — the best feature is the one staff actually use.",
+        ],
+      },
+      lessons: {
+        heading: "What I learned",
+        body: [
+          "Real users expose every assumption in your design.",
+          "Transactional integrity matters enormously when money and inventory are involved.",
+        ],
+      },
+    },
+  },
   {
     slug: "scamshield",
     name: "ScamShield",
@@ -44,7 +293,6 @@ export const projects: Project[] = [
       "A tool that analyzes suspicious messages and links, combining heuristic checks with AI reasoning to warn users before they get hurt.",
     stack: ["Next.js", "TypeScript", "AI APIs", "Tailwind CSS"],
     year: "2025",
-    featured: true,
     links: { live: null, github: null },
     accent: { from: "#c8f04b", to: "#4a90d9", glow: "rgba(200,240,75,0.25)" },
     caseStudy: {
@@ -263,81 +511,6 @@ export const projects: Project[] = [
         body: [
           "Public-data projects live or die on ingestion pipelines.",
           "Honest, sourced information is more valuable than clever features in civic tech.",
-        ],
-      },
-    },
-  },
-  {
-    slug: "code-to-content",
-    name: "Code to Content",
-    category: "Developer Tools",
-    tagline: "Turn GitHub activity into social media content.",
-    description:
-      "A tool that transforms GitHub activity — commits, PRs, releases — into ready-to-post social media content for developers.",
-    stack: ["Next.js", "TypeScript", "GitHub API", "AI APIs"],
-    year: "2025",
-    links: { live: null, github: null },
-    accent: { from: "#c8f04b", to: "#8f83ff", glow: "rgba(200,240,75,0.22)" },
-    caseStudy: {
-      overview:
-        "Code to Content connects to a GitHub account and converts development activity into polished social posts, so developers can share their work without writing from scratch.",
-      problem: {
-        heading: "The problem",
-        body: [
-          "Developers ship meaningful work constantly but rarely document it publicly. Writing about it is valuable for visibility but feels like a second job.",
-        ],
-      },
-      why: {
-        heading: "Why I built it",
-        body: [
-          "It sits at the intersection of my interests: developer tooling, content creation, and practical AI applications.",
-        ],
-      },
-      solution: {
-        heading: "The solution",
-        body: [
-          "The tool pulls activity via the GitHub API, distills it into meaningful milestones, and uses AI to draft platform-appropriate posts that the user can edit before publishing.",
-          "Human-in-the-loop editing is a core design decision — the AI drafts, the developer approves.",
-        ],
-      },
-      architecture: {
-        heading: "Architecture",
-        body: [
-          "Next.js handles auth (GitHub OAuth) and the UI. Server-side routes fetch and normalize activity, then call an AI API with structured prompts per platform.",
-          "Generated drafts are stored so users can iterate without regenerating.",
-        ],
-      },
-      decisions: [
-        {
-          title: "Draft, don't publish",
-          detail:
-            "Auto-posting would be tone-deaf. Every output is a draft the user edits — authenticity stays with the human.",
-        },
-        {
-          title: "Milestones over noise",
-          detail:
-            "Raw commit streams are noise. The pipeline groups activity into meaningful events (features, fixes, releases) before drafting.",
-        },
-      ],
-      challenges: {
-        heading: "Challenges",
-        body: [
-          "GitHub activity is noisy — most commits are trivial. Deciding what counts as 'shareable' required heuristics plus editorial judgment in prompts.",
-          "Keeping generated copy from sounding generic took several iterations on tone and structure.",
-        ],
-      },
-      results: {
-        heading: "Results & lessons",
-        body: [
-          "The project is a practical study in AI-assisted writing workflows where the model amplifies rather than replaces the author.",
-          "Lesson: the best AI writing tools optimize for editability, not one-shot perfection.",
-        ],
-      },
-      lessons: {
-        heading: "What I learned",
-        body: [
-          "Prompt design for tone is as important as prompt design for facts.",
-          "OAuth + third-party APIs + AI pipelines is a pattern I now reach for often.",
         ],
       },
     },

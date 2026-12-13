@@ -150,7 +150,7 @@ export function Hero() {
               {/* monogram */}
               <div className="absolute inset-0 flex items-center justify-center">
                 <span className="font-serif-display text-[11rem] font-medium leading-none text-fg/90 select-none sm:text-[13rem]">
-                  Y
+                  A
                 </span>
               </div>
 

@@ -37,9 +37,9 @@ export function About() {
             />
             <div className="bg-grid absolute inset-0 opacity-50" aria-hidden />
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
-              <span className="font-serif-display text-8xl font-medium text-fg/90">Y</span>
+              <span className="font-serif-display text-8xl font-medium text-fg/90">A</span>
               <span className="font-mono text-[10px] uppercase tracking-[0.35em] text-muted">
-                Yasir
+                Abdulhamid
               </span>
             </div>
             <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-xl border border-line bg-bg/80 px-4 py-3 backdrop-blur">
