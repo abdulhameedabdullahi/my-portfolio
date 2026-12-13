@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Yasir — Portfolio
+
+A premium dark-luxury portfolio built with Next.js (App Router), React, TypeScript, Tailwind CSS v4, Motion, and Lucide icons.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Content & placeholders
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+All editable content lives in `data/` — no need to touch components:
 
-## Learn More
+- `data/site.ts` — name, role, email, URL, availability badge
+- `data/projects.ts` — projects + full case study copy
+- `data/technologies.ts` — stack categories and marquee strip
+- `data/writing.ts` — articles/tutorials
+- `data/social-links.ts` — social profiles (`href: null` renders as "coming soon")
+- `data/stats.ts` — statistics (**placeholder values — verify before publishing**)
 
-To learn more about Next.js, take a look at the following resources:
+Project `links.live` / `links.github` set to `null` hide the corresponding buttons.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `app/` — routes: home (`/`) and case studies (`/projects/[slug]`)
+- `components/` — Navbar, Hero, Projects, About, Stack, Writing, Contact, Footer, Cursor, UI primitives
+- `data/` — all site content
 
-## Deploy on Vercel
+## Deploy
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deploys cleanly to Vercel: `npm run build` produces fully static pages.
