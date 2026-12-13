@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { useRef, type PointerEvent } from "react";
+import Image from "next/image";
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
 import { site } from "@/data/site";
 
@@ -27,6 +28,12 @@ function Word({ children, index }: { children: string; index: number }) {
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
+  const pointerX = useMotionValue(0);
+  const pointerY = useMotionValue(0);
+  const smoothPointerX = useSpring(pointerX, { stiffness: 140, damping: 18, mass: 0.5 });
+  const smoothPointerY = useSpring(pointerY, { stiffness: 140, damping: 18, mass: 0.5 });
+  const portraitX = useTransform(smoothPointerX, [-1, 1], [-9, 9]);
+  const portraitY = useTransform(smoothPointerY, [-1, 1], [-7, 7]);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
@@ -36,6 +43,19 @@ export function Hero() {
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
 
   const words = headline.split(" ");
+
+  const handlePortraitPointer = (event: PointerEvent<HTMLDivElement>) => {
+    if (reduce || event.pointerType !== "mouse") return;
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    pointerX.set(((event.clientX - rect.left) / rect.width) * 2 - 1);
+    pointerY.set(((event.clientY - rect.top) / rect.height) * 2 - 1);
+  };
+
+  const resetPortraitPointer = () => {
+    pointerX.set(0);
+    pointerY.set(0);
+  };
 
   return (
     <section
@@ -127,8 +147,13 @@ export function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Right — abstract portrait composition */}
-        <motion.div style={{ y: yVisual }} className="relative mx-auto w-full max-w-md lg:max-w-none">
+        {/* Right — portrait composition */}
+        <motion.div
+          style={{ y: yVisual }}
+          onPointerMove={handlePortraitPointer}
+          onPointerLeave={resetPortraitPointer}
+          className="relative mx-auto w-full max-w-[22rem] sm:max-w-md lg:max-w-none"
+        >
           <motion.div
             initial={{ opacity: 0, scale: 0.94 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -147,12 +172,18 @@ export function Hero() {
               />
               <div className="bg-grid absolute inset-0 opacity-60" aria-hidden />
 
-              {/* monogram */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="font-serif-display text-[11rem] font-medium leading-none text-fg/90 select-none sm:text-[13rem]">
-                  A
-                </span>
-              </div>
+              {/* portrait */}
+              <motion.div className="absolute -inset-5" style={{ x: portraitX, y: portraitY }}>
+                <Image
+                  src="/images/portrait.webp"
+                  alt={`Portrait of ${site.fullName}`}
+                  fill
+                  sizes="(min-width: 1024px) 32vw, (min-width: 640px) 28rem, 22rem"
+                  className="object-cover object-center"
+                  loading="eager"
+                  fetchPriority="high"
+                />
+              </motion.div>
 
               {/* orbiting ring */}
               <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" aria-hidden>
