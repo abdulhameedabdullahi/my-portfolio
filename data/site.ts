@@ -9,7 +9,7 @@ export const site = {
     "I'm a Software Engineer who enjoys turning complex problems into simple, beautiful, and scalable solutions.",
   // TODO: replace with the real production domain before deploying
   url: "https://abdulhamid.dev",
-  email: "your-email@example.com", // TODO: replace with real email address
+  email: "abdulhameedabdullahisulaiman@gmail.com",
   location: "Nigeria", // TODO: verify
   availability: {
     status: "available" as "available" | "unavailable",
