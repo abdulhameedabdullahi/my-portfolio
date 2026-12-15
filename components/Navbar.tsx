@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { site } from "@/data/site";
 import { ThemeToggle } from "./ThemeToggle";
@@ -21,6 +21,8 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 30, mass: 0.5 });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -60,6 +62,12 @@ export function Navbar() {
           : "border-b border-transparent bg-transparent"
       }`}
     >
+      {/* scroll progress */}
+      <motion.div
+        aria-hidden
+        className="absolute bottom-0 left-0 h-[2px] w-full origin-left bg-accent"
+        style={{ scaleX }}
+      />
       <nav
         className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8"
         aria-label="Primary"

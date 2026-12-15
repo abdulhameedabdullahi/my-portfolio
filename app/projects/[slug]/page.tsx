@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink } from "lucide-react";
 import { projects, getProject } from "@/data/projects";
+import { site } from "@/data/site";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { Reveal } from "@/components/ui/Reveal";
 import { Navbar } from "@/components/Navbar";
@@ -24,7 +25,7 @@ export async function generateMetadata({
     title: project.name,
     description: project.tagline,
     openGraph: {
-      title: `${project.name} — Yasir`,
+      title: `${project.name} — ${site.name}`,
       description: project.tagline,
     },
   };

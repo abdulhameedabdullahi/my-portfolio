@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { site } from "@/data/site";
 import { Reveal } from "./ui/Reveal";
 import { SectionHeading } from "./ui/SectionHeading";
 
@@ -27,31 +29,34 @@ export function About() {
         {/* Portrait placeholder — abstract composition, not a fake photo */}
         <Reveal className="order-2 lg:order-1">
           <div className="relative mx-auto aspect-[4/5] max-w-sm overflow-hidden rounded-[2rem] border border-line bg-surface">
+            {/* colour-graded overlay for mood */}
             <div
-              className="absolute inset-0"
+              className="pointer-events-none absolute inset-0 z-10 opacity-50"
               style={{
                 background:
-                  "radial-gradient(ellipse at 30% 20%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 55%), radial-gradient(ellipse at 75% 80%, color-mix(in srgb, var(--violet) 18%, transparent), transparent 55%)",
+                  "linear-gradient(160deg, color-mix(in srgb, var(--accent) 18%, transparent) 0%, transparent 40%), linear-gradient(340deg, color-mix(in srgb, var(--violet) 14%, transparent) 0%, transparent 55%)",
               }}
               aria-hidden
             />
-            <div className="bg-grid absolute inset-0 opacity-50" aria-hidden />
-            <div className="absolute inset-0 flex flex-col items-center justify-center gap-4">
-              <span className="font-serif-display text-8xl font-medium text-fg/90">A</span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.35em] text-muted">
-                Abdulhamid
-              </span>
-            </div>
-            <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between rounded-xl border border-line bg-bg/80 px-4 py-3 backdrop-blur">
+            <div className="bg-grid pointer-events-none absolute inset-0 z-10 opacity-25" aria-hidden />
+
+            {/* actual portrait */}
+            <Image
+              src="/images/portrait.webp"
+              alt={`Photo of ${site.fullName}`}
+              fill
+              sizes="(min-width: 640px) 24rem, 90vw"
+              className="object-cover object-center"
+            />
+
+            {/* bottom nameplate */}
+            <div className="absolute bottom-5 left-5 right-5 z-20 flex items-center justify-between rounded-xl border border-line bg-bg/80 px-4 py-3 backdrop-blur">
               <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
                 Software Engineer
               </span>
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
+              <span className="animate-pulse-dot h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
             </div>
           </div>
-          <p className="mt-4 text-center font-mono text-[10px] uppercase tracking-[0.3em] text-faint">
-            Portrait placeholder — replace with photo
-          </p>
         </Reveal>
 
         {/* Copy */}

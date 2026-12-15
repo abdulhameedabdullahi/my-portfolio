@@ -59,6 +59,7 @@
   --color-blue: var(--blue);
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-serif-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
@@ -128,6 +129,9 @@ body {
 }
 .animate-marquee {
   animation: marquee 36s linear infinite;
+}
+.marquee-track:hover .animate-marquee {
+  animation-play-state: paused;
 }
 .marquee-mask {
   -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);

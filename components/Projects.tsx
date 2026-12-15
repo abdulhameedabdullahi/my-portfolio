@@ -170,7 +170,7 @@ export function Projects() {
         />
         <Reveal delay={0.2}>
           <p className="font-mono text-xs text-faint">
-            {projects.length} featured projects
+            {featured.length} featured · {projects.length} total
           </p>
         </Reveal>
       </div>

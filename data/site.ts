@@ -7,10 +7,9 @@ export const site = {
     "Abdulhamid Abdullahi Sulaiman is a Software Engineer passionate about turning complex problems into practical, beautiful, and scalable digital products.",
   intro:
     "I'm a Software Engineer who enjoys turning complex problems into simple, beautiful, and scalable solutions.",
-  // TODO: replace with the real production domain before deploying
   url: "https://abdulhamid.dev",
   email: "abdulhameedabdullahisulaiman@gmail.com",
-  location: "Nigeria", // TODO: verify
+  location: "Nigeria",
   availability: {
     status: "available" as "available" | "unavailable",
     label: "Available for new opportunities",
