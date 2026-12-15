@@ -121,14 +121,14 @@ export function Hero() {
             className="mt-9 flex flex-wrap items-center gap-4"
           >
             <a
-              href="#work"
+              href="/#work"
               className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-ink transition-all hover:scale-[1.03] hover:shadow-[0_8px_30px_var(--glow)]"
             >
               View My Work
               <ArrowDown size={15} className="transition-transform group-hover:translate-y-0.5" />
             </a>
             <a
-              href="#contact"
+              href="/#contact"
               className="group inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-semibold text-fg transition-colors hover:border-accent hover:text-accent"
             >
               Let&apos;s Connect

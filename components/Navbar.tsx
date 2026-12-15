@@ -2,17 +2,19 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { site } from "@/data/site";
 import { ThemeToggle } from "./ThemeToggle";
 
 const links = [
-  { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
-  { label: "Writing", href: "#writing" },
-  { label: "Stack", href: "#stack" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", href: "/#work", section: "work" },
+  { label: "About", href: "/#about", section: "about" },
+  { label: "Blog", href: "/blog", section: null },
+  { label: "Writing", href: "/#writing", section: "writing" },
+  { label: "Stack", href: "/#stack", section: "stack" },
+  { label: "Contact", href: "/#contact", section: "contact" },
 ];
 
 const sections = ["work", "about", "writing", "stack", "contact"];
@@ -23,6 +25,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 200, damping: 30, mass: 0.5 });
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -73,7 +76,7 @@ export function Navbar() {
         aria-label="Primary"
       >
         <Link
-          href="#top"
+          href="/"
           className="font-serif-display text-lg font-semibold tracking-tight"
           onClick={() => setOpen(false)}
         >
@@ -82,28 +85,33 @@ export function Navbar() {
         </Link>
 
         <ul className="hidden items-center gap-8 md:flex">
-          {links.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                data-active={active === link.href.slice(1)}
-                className="nav-link text-sm text-muted transition-colors hover:text-fg"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {links.map((link) => {
+            const isActive = link.section
+              ? active === link.section
+              : pathname.startsWith(link.href);
+            return (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  data-active={isActive}
+                  className="nav-link text-sm text-muted transition-colors hover:text-fg"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            );
+          })}
         </ul>
 
         <div className="flex items-center gap-3">
           <ThemeToggle />
-          <a
-            href="#contact"
+          <Link
+            href="/#contact"
             className="group hidden items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-sm font-medium text-accent-ink transition-transform hover:scale-[1.03] sm:inline-flex"
           >
             Let&apos;s talk
             <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </a>
+          </Link>
           <button
             type="button"
             onClick={() => setOpen(!open)}
@@ -133,14 +141,14 @@ export function Navbar() {
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.05 * i }}
                 >
-                  <a
+                  <Link
                     href={link.href}
                     onClick={() => setOpen(false)}
                     className="flex items-center justify-between border-b border-line py-3 font-serif-display text-2xl text-fg"
                   >
                     {link.label}
                     <ArrowUpRight size={18} className="text-accent" />
-                  </a>
+                  </Link>
                 </motion.li>
               ))}
             </ul>

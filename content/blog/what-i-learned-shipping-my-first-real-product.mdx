@@ -1,0 +1,50 @@
+---
+title: "What I Learned Shipping My First Real Product"
+description: "Building Curtain Crafts taught me more about software than any tutorial ever did. Here's what I'd tell myself before starting."
+date: "2025-11-20"
+tags: ["engineering", "lessons", "product"]
+---
+
+There's a difference between building things and building things for someone who depends on them daily.
+
+I learned this the hard way with Curtain Crafts — an inventory and sales system I built for a multi-branch retail business that was running their entire operation on Excel. Multiple branches. Multiple staff. Sales going untracked. Stock levels drifting between sheets. Owners reconciling a full day's takings by hand every night.
+
+They needed something better. I said I'd build it.
+
+## Nothing prepares you for real users
+
+I had built projects before — a blog API, an e-commerce platform, various backend exercises. I thought I understood databases, authentication, role-based access. I did, technically.
+
+But the first time I watched the owner's staff member actually use the system I'd built, I saw immediately how many assumptions I'd made that were wrong. The button I thought was obvious wasn't. The flow I'd designed for "efficiency" required too many steps for someone doing ten transactions an hour.
+
+Courses teach you the happy path. Real users find every path you didn't think of.
+
+## Simplicity is a feature, not a cop-out
+
+My instinct early on was to add features — reporting dashboards, analytics graphs, export tools. The business owner kept pulling me back: *can the staff log a sale in under 30 seconds?*
+
+That became the benchmark. Everything else was secondary.
+
+The most impactful thing I built wasn't a feature — it was simplifying the sale flow so it matched exactly how staff already thought about transactions. No new mental model required.
+
+The hardest part of building for real people is resisting the urge to build for yourself.
+
+## Boring is reliable
+
+Before this project, I considered error handling and data validation as the defensive, tedious part of engineering. The interesting parts were the features.
+
+This project changed that. When money and inventory are involved, an unhandled edge case isn't a bug ticket — it's a real problem for a real person's livelihood. Every sale has to decrement the right stock. Every role boundary has to be enforced server-side. Every input has to be validated before it touches the database.
+
+I started caring about the boring stuff the moment I realized someone was trusting the system with their business.
+
+## What I'd tell myself before starting
+
+**Talk to users more, build less.** I spent two weeks on a feature the staff never used because I assumed they wanted it. Two conversations upfront would have saved that time.
+
+**Data integrity is the product.** For business software, the architecture *is* the trust. Users don't evaluate your stack — they evaluate whether the numbers are right.
+
+**Ship before it's perfect.** I delayed the launch waiting to finish features that turned out to be unnecessary. The staff would have told me that in week one if I'd let them use it.
+
+The system shipped. They use it every day. That feels completely different from finishing a tutorial project.
+
+It's the benchmark I now hold all my work against.

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowUpRight, FileText, GraduationCap, MessageSquare } from "lucide-react";
 import { YouTubeIcon } from "./ui/icons";
 import { writingItems, type WritingItem } from "@/data/writing";
@@ -26,6 +27,15 @@ export function Writing() {
             title="Notes from the workbench."
             description="Technical articles, tutorials, and content about engineering, AI, and building products."
           />
+          <Reveal delay={0.2}>
+            <Link
+              href="/blog"
+              className="group inline-flex items-center gap-1.5 font-mono text-xs text-faint transition-colors hover:text-accent"
+            >
+              Read the blog
+              <ArrowUpRight size={13} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          </Reveal>
         </div>
 
         <div className="mt-12 divide-y divide-line rounded-3xl border border-line bg-surface">

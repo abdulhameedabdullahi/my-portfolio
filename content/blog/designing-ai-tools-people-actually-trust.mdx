@@ -1,0 +1,62 @@
+---
+title: "Designing AI Tools People Actually Trust"
+description: "Building ScamShield taught me that trustworthy AI is as much a design problem as an engineering one."
+date: "2025-12-01"
+tags: ["AI", "engineering", "design"]
+---
+
+When I started building ScamShield — a tool that detects scam messages and phishing attempts — I thought the hard problem was the AI. Getting the model to correctly flag a phishing email and not flag a legitimate bank alert.
+
+That is a hard problem. But it's not the hardest one.
+
+The hardest problem was making people trust the output.
+
+## The accuracy trap
+
+There's a seductive metric in AI safety tooling: accuracy. 94% accurate sounds impressive. But a user who gets a false negative — the tool says "safe" and they get scammed — doesn't care about your accuracy rate. They trusted the tool. It failed them.
+
+And a user who gets too many false positives — the tool flags every slightly urgent email — learns to ignore warnings entirely. Which is worse than having no tool.
+
+Building for trust isn't about maximizing accuracy. It's about making the system useful even when it's wrong.
+
+## Explain the signal, not just the verdict
+
+The first version of ScamShield returned a verdict: *Likely scam* or *Likely safe*. Users didn't engage with it seriously. A single label doesn't give you enough to act on.
+
+I added signal explanations: "This message creates artificial urgency," "The sender domain was registered 4 days ago," "The link domain doesn't match the company it claims to be from."
+
+Engagement changed immediately. Users started reading the explanations, cross-referencing them with what they saw in the message. They were *thinking*, not just following a verdict.
+
+Transparency doesn't weaken trust — it creates it. A system you can audit is one you can rely on.
+
+## Deterministic checks before model calls
+
+LLMs are powerful but expensive and slow. More importantly, there are whole categories of scam signals that are better detected with simple rules than with a language model.
+
+A link to a domain registered yesterday. A "bank" email from a Gmail address. A message that spoofs a known brand URL with one transposed letter.
+
+These don't need AI reasoning. They need pattern matching.
+
+I restructured the pipeline: heuristic checks first, AI reasoning second. Cheap signals filter the obvious cases. The model focuses on the nuanced ones. The system is faster, cheaper, and more reliable at the edges.
+
+This became a principle I apply to any AI-powered feature: LLMs are for things that require judgment. Everything else should be deterministic.
+
+## The confidence communication problem
+
+I wanted ScamShield to communicate uncertainty honestly. Not "this is a scam" but "this has a 78% chance of being a scam based on these signals."
+
+Turns out, raw percentages make people anxious without giving them direction. 78% — is that high? Should I reply? Delete it? Forward it to IT?
+
+What worked better was binning confidence into human-readable tiers — *suspicious, likely malicious, almost certainly a scam* — with specific recommended actions for each tier. Same underlying probability, completely different user experience.
+
+The lesson: uncertainty is a UX problem. How you communicate it matters as much as how you calculate it.
+
+## What I think about now
+
+Building AI tools has changed how I think about the role of software in human decisions. The best systems I've seen don't automate decisions — they help people make better ones.
+
+ScamShield doesn't decide whether something is a scam. It surfaces evidence so the user can decide with more confidence than they'd have alone.
+
+That boundary — AI as amplifier, not decision-maker — is the design principle I carry into every project that touches machine learning now.
+
+The model is the least interesting part. What you do with its output is everything.
