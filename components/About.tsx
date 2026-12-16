@@ -42,7 +42,7 @@ export function About() {
 
             {/* actual portrait */}
             <Image
-              src="/images/portrait.webp"
+              src="/images/portrait.png"
               alt={`Photo of ${site.fullName}`}
               fill
               sizes="(min-width: 640px) 24rem, 90vw"

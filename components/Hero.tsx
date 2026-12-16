@@ -175,7 +175,7 @@ export function Hero() {
               {/* portrait */}
               <motion.div className="absolute -inset-5" style={{ x: portraitX, y: portraitY }}>
                 <Image
-                  src="/images/portrait.webp"
+                  src="/images/portrait.png"
                   alt={`Portrait of ${site.fullName}`}
                   fill
                   sizes="(min-width: 1024px) 32vw, (min-width: 640px) 28rem, 22rem"
