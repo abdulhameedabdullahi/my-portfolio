@@ -14,7 +14,7 @@ export function ContactForm() {
       <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-accent/30 bg-accent-soft p-10 text-center">
         <span className="font-mono text-2xl">✓</span>
         <p className="font-serif-display text-xl font-medium">Message sent!</p>
-        <p className="text-sm text-muted">I'll get back to you soon.</p>
+        <p className="text-sm text-muted">I&apos;ll get back to you soon.</p>
       </div>
     );
   }
