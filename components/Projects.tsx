@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, ArrowRight, ExternalLink } from "lucide-react";
 import { GithubIcon } from "./ui/icons";
-import { projects, type Project } from "@/data/projects";
+import { featuredProjects, projects, type Project } from "@/data/projects";
 import { Reveal } from "./ui/Reveal";
 import { SectionHeading } from "./ui/SectionHeading";
 import { ProjectVisual } from "./ProjectVisual";
@@ -110,7 +110,7 @@ function FeaturedCard({ project, index }: { project: Project; index: number }) {
   );
 }
 
-function GridCard({ project, index }: { project: Project; index: number }) {
+export function GridCard({ project, index }: { project: Project; index: number }) {
   return (
     <Reveal delay={(index % 2) * 0.1}>
       <article className="card-sheen group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-surface transition-all duration-500 hover:-translate-y-1.5 hover:border-line-strong hover:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.25)]">
@@ -157,8 +157,7 @@ function GridCard({ project, index }: { project: Project; index: number }) {
 }
 
 export function Projects() {
-  const featured = projects.filter((p) => p.featured);
-  const rest = projects.filter((p) => !p.featured);
+  const [lead, ...others] = featuredProjects;
 
   return (
     <section id="work" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-20 sm:px-8 lg:py-28">
@@ -166,26 +165,40 @@ export function Projects() {
         <SectionHeading
           eyebrow="Selected Work"
           title="Projects I'm proud of."
-          description="A selection of products and tools I've designed and engineered — from AI safety tools to marketplaces."
+          description="Tools for scam detection, offline use and everyday trust, each with code or a working demo."
         />
         <Reveal delay={0.2}>
-          <p className="font-mono text-xs text-faint">
-            {featured.length} featured · {projects.length} total
-          </p>
+          <Link
+            href="/projects"
+            className="group inline-flex items-center gap-1.5 font-mono text-xs text-faint transition-colors hover:text-accent"
+          >
+            All {projects.length} projects
+            <ArrowUpRight size={13} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
         </Reveal>
       </div>
 
-      <div className="mt-14 space-y-8">
-        {featured.map((project, i) => (
-          <FeaturedCard key={project.slug} project={project} index={i} />
-        ))}
+      <div className="mt-14">
+        <FeaturedCard project={lead} index={0} />
       </div>
 
-      <div className="mt-8 grid gap-8 md:grid-cols-2">
-        {rest.map((project, i) => (
+      <div className="mt-8 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {others.map((project, i) => (
           <GridCard key={project.slug} project={project} index={i} />
         ))}
       </div>
+
+      <Reveal>
+        <div className="mt-12 flex justify-center">
+          <Link
+            href="/projects"
+            className="group inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-semibold text-fg transition-colors hover:border-accent hover:text-accent"
+          >
+            Browse the project archive
+            <ArrowRight size={15} className="transition-transform group-hover:translate-x-1" />
+          </Link>
+        </div>
+      </Reveal>
     </section>
   );
 }

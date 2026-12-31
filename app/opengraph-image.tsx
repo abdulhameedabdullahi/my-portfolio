@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { site, siteHost } from "@/data/site";
 
 export const alt = "Abdulhamid Abdullahi Sulaiman — Software Engineer";
 export const size = { width: 1200, height: 630 };
@@ -103,7 +104,7 @@ export default function OGImage() {
           lineHeight: 1.5,
         }}
       >
-        Building scalable products with code, AI & creativity.
+        {site.tagline}
       </p>
 
       {/* url */}
@@ -118,7 +119,7 @@ export default function OGImage() {
           letterSpacing: "0.08em",
         }}
       >
-        abdulhamid.dev
+        {siteHost}
       </span>
     </div>,
     { ...size },

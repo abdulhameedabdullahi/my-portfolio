@@ -63,8 +63,8 @@ export function About() {
         <div className="order-1 lg:order-2">
           <SectionHeading
             eyebrow="About"
-            title="Engineering with curiosity."
-            description="I'm a Software Engineer who enjoys turning complex problems into simple, beautiful, and scalable solutions."
+            title="Why I build for trust."
+            description="Scam messages, fake drugs and patchy networks are everyday problems where I live, not edge cases. I want people to be able to check before they trust, even when they have no signal."
           />
           <div className="mt-10 space-y-8">
             {points.map((point, i) => (

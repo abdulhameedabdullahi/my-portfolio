@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight, FileText, GraduationCap, MessageSquare } from "lucide-react";
 import { YouTubeIcon } from "./ui/icons";
-import { writingItems, type WritingItem } from "@/data/writing";
+import { publishedWriting, type WritingItem } from "@/data/writing";
 import { Reveal } from "./ui/Reveal";
 import { SectionHeading } from "./ui/SectionHeading";
 
@@ -18,6 +18,8 @@ const platformIcon: Record<
 };
 
 export function Writing() {
+  if (publishedWriting.length === 0) return null;
+
   return (
     <section id="writing" className="scroll-mt-24 border-y border-line bg-bg-soft/50">
       <div className="mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:py-28">
@@ -39,7 +41,7 @@ export function Writing() {
         </div>
 
         <div className="mt-12 divide-y divide-line rounded-3xl border border-line bg-surface">
-          {writingItems.map((item, i) => {
+          {publishedWriting.map((item, i) => {
             const Icon = platformIcon[item.platform];
             const inner = (
               <>

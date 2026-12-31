@@ -15,15 +15,14 @@ function CountUpStat({
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-60px" });
   const match = stat.value.match(/^(\d+)(.*)$/);
-  const [count, setCount] = useState(0);
+  const hasNumber = match !== null;
+  const target = match ? parseInt(match[1]) : 0;
+  // Start at the real value so server HTML (and no-JS / reduced-motion visitors) never sees 0.
+  const [count, setCount] = useState(target);
 
   useEffect(() => {
-    if (!inView || !match) return;
-    const target = parseInt(match[1]);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setCount(target);
-      return;
-    }
+    if (!inView || !hasNumber) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const start = performance.now();
     const duration = 1400;
     let raf: number;
@@ -36,7 +35,7 @@ function CountUpStat({
     }
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, [inView]);
+  }, [inView, hasNumber, target]);
 
   return (
     <Reveal delay={delay} className="bg-surface">
@@ -45,7 +44,7 @@ function CountUpStat({
         <dd className="font-serif-display order-1 text-4xl font-medium tracking-tight text-fg sm:text-5xl">
           {match ? (
             <>
-              {inView ? count : 0}
+              {count}
               {match[2]}
             </>
           ) : (

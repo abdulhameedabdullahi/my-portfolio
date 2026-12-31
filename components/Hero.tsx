@@ -2,11 +2,12 @@
 
 import { useRef, type PointerEvent } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
 import { site } from "@/data/site";
 
-const headline = "Building scalable products with code, AI & creativity.";
+const headline = site.tagline;
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -120,18 +121,18 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.85 }}
             className="mt-9 flex flex-wrap items-center gap-4"
           >
-            <a
+            <Link
               href="/#work"
               className="group inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-ink transition-all hover:scale-[1.03] hover:shadow-[0_8px_30px_var(--glow)]"
             >
-              View My Work
+              See my projects
               <ArrowDown size={15} className="transition-transform group-hover:translate-y-0.5" />
-            </a>
+            </Link>
             <a
-              href="/#contact"
+              href={`mailto:${site.email}`}
               className="group inline-flex items-center gap-2 rounded-full border border-line-strong px-6 py-3 text-sm font-semibold text-fg transition-colors hover:border-accent hover:text-accent"
             >
-              Let&apos;s Connect
+              Email me
               <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           </motion.div>

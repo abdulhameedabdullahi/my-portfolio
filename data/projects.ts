@@ -17,7 +17,6 @@ export interface Project {
   description: string;
   stack: string[];
   year: string;
-  featured?: boolean;
   links: ProjectLinks;
   accent: { from: string; to: string; glow: string };
   caseStudy: {
@@ -46,7 +45,6 @@ export const projects: Project[] = [
       "Reads a developer's GitHub activity and converts it into X posts that sound like the developer wrote them, not a generic AI model.",
     stack: ["Node.js", "TypeScript", "MongoDB", "Gemini API"],
     year: "2025",
-    featured: true,
     links: { live: null, github: null }, // TODO: add live URL and repo
     accent: { from: "#c8f04b", to: "#8f83ff", glow: "rgba(200,240,75,0.22)" },
     caseStudy: {
@@ -1269,3 +1267,12 @@ export const projects: Project[] = [
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
 }
+
+// Shown on the home page, in this order. Everything else lives on /projects.
+export const featuredSlugs = ["scamshield", "pulse-pager", "copycat", "candle-circle"] as const;
+
+export const featuredProjects: Project[] = featuredSlugs.map((slug) => {
+  const project = getProject(slug);
+  if (!project) throw new Error(`Featured project "${slug}" not found`);
+  return project;
+});

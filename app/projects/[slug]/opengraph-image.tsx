@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { siteHost } from "@/data/site";
 import { getProject } from "@/data/projects";
 
 export const size = { width: 1200, height: 630 };
@@ -128,7 +129,7 @@ export default async function OGImage({ params }: { params: Promise<{ slug: stri
           fontSize: 14,
         }}
       >
-        abdulhamid.dev
+        {siteHost}
       </span>
     </div>,
     { ...size },

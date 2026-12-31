@@ -6,18 +6,21 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { site } from "@/data/site";
+import { publishedWriting } from "@/data/writing";
 import { ThemeToggle } from "./ThemeToggle";
+
+const hasWriting = publishedWriting.length > 0;
 
 const links = [
   { label: "Work", href: "/#work", section: "work" },
   { label: "About", href: "/#about", section: "about" },
   { label: "Blog", href: "/blog", section: null },
-  { label: "Writing", href: "/#writing", section: "writing" },
+  ...(hasWriting ? [{ label: "Writing", href: "/#writing", section: "writing" }] : []),
   { label: "Stack", href: "/#stack", section: "stack" },
   { label: "Contact", href: "/#contact", section: "contact" },
 ];
 
-const sections = ["work", "about", "writing", "stack", "contact"];
+const sections = ["work", "about", ...(hasWriting ? ["writing"] : []), "stack", "contact"];
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);

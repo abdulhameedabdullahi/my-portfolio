@@ -33,3 +33,6 @@ export const writingItems: WritingItem[] = [
     url: null,
   },
 ];
+
+// Only items with a link are shown; the Writing section hides itself when this is empty.
+export const publishedWriting = writingItems.filter((item) => item.url !== null);
